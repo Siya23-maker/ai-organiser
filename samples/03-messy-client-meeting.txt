@@ -1,0 +1,9 @@
+Client call w/ Aryeh Enterprises -- project: maintenance platform
+- they want job cards on the phone, techs keep losing paper ones
+- budget approx R15k, they said maybe more later
+- [ ] Jaques: send list of all job types
+- [ ] mockups for the job card screen (Siya) next week
+- can you also check if WhatsApp notifications are possible
+- price for hosting?? not decided
+- follow up with them 15/01 about the contract
+- techs are not tech savvy so keep it SIMPLE

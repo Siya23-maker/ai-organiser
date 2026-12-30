@@ -1,0 +1,10 @@
+Logia weekly standup - Monday #logia
+Attendees: Siya, Alex, Wicus
+
+Discussed the Gibor website launch. Client is happy with the design but wants the quote form fixed.
+Alex will fix the quote form validation by Wednesday.
+Siya to send the invoice to Wicus by Friday.
+We need to decide on hosting before the end of the month.
+URGENT: renew the domain gibor.co.za today, it expires tonight.
+The logo update is already done.
+Someone should look at the slow images on the gallery page.

@@ -1,0 +1,12 @@
+{
+  "name": "ai-organiser",
+  "version": "1.0.0",
+  "description": "Paste messy notes, get a summary and action items, tracked in one place. Powered by Claude.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Organiser — messy notes in, clear actions out</title>
+  <meta name="description" content="Paste meeting notes or a voice-note transcript. Get a summary and action items with owners and due dates, all tracked in one place. Powered by Claude.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M10 16.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>AI Organiser</h1>
+        <p class="tag">Messy notes in. Clear actions out.</p>
+      </div>
+    </div>
+    <button id="modeBadge" class="badge" title="Change in Settings">Checking AI…</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="capture" class="active">Capture</button>
+    <button role="tab" data-tab="actions">Actions <span id="openCount" class="count"></span></button>
+    <button role="tab" data-tab="plan">Plan my day</button>
+    <button role="tab" data-tab="ask">Ask</button>
+    <button role="tab" data-tab="notes">Notes</button>
+    <button role="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- CAPTURE -->
+    <section id="tab-capture" class="panel active">
+      <div class="card">
+        <label for="noteInput" class="label">Paste meeting notes, a voice-note transcript or a brain dump</label>
+        <textarea id="noteInput" rows="10" placeholder="e.g. Alex will fix the quote form by Wednesday. Siya to send the invoice to Wicus by Friday. URGENT: renew the domain today…"></textarea>
+        <div class="row">
+          <div class="samples">
+            <span class="muted">Try a sample:</span>
+            <button class="chip" data-sample="01-team-standup.txt">Team standup</button>
+            <button class="chip" data-sample="02-voice-note-transcript.txt">Voice note</button>
+            <button class="chip" data-sample="03-messy-client-meeting.txt">Client meeting</button>
+            <button class="chip" data-sample="04-no-owners-no-dates.txt">Brain dump</button>
+          </div>
+          <div class="row-right">
+            <button id="micBtn" class="ghost" title="Speak instead of typing (Chrome/Edge)">🎙 Dictate</button>
+            <button id="organiseBtn" class="primary">Organise</button>
+          </div>
+        </div>
+      </div>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section id="tab-actions" class="panel">
+      <div class="toolbar">
+        <label>Group by
+          <select id="groupBy">
+            <option value="due">Due date</option>
+            <option value="owner">Owner</option>
+            <option value="project">Project</option>
+            <option value="priority">Priority</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="showDone"> Show done</label>
+        <input id="filter" type="search" placeholder="Filter tasks…">
+      </div>
+      <div id="board"></div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="tab-plan" class="panel">
+      <div class="card">
+        <h2 id="planTitle">Today</h2>
+        <p class="muted">Your top 3: overdue and urgent first, then what's due soonest. Tasks owned by someone else only show up if they're urgent.</p>
+        <ol id="planList" class="plan"></ol>
+        <div id="planStats" class="stats"></div>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section id="tab-ask" class="panel">
+      <div class="card">
+        <label for="askInput" class="label">Ask about your notes</label>
+        <div class="row">
+          <input id="askInput" type="text" placeholder="What did we decide about hosting? What does Alex owe me?">
+          <button id="askBtn" class="primary">Ask</button>
+        </div>
+        <div id="askAnswer" class="answer"></div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="tab-notes" class="panel">
+      <div id="notesList"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <h2>How it thinks</h2>
+        <p id="modeExplain" class="muted"></p>
+        <fieldset>
+          <legend>Use Claude from this browser (optional)</legend>
+          <p class="muted small">Only needed on the live demo. Your key is saved in <b>this browser only</b> (localStorage) and sent straight to Anthropic — never to GitHub or anyone else. For your own machine, running <code>node server.js</code> with a <code>.env</code> file is safer.</p>
+          <div class="row">
+            <input id="keyInput" type="password" placeholder="sk-ant-…" autocomplete="off">
+            <button id="saveKey">Save key</button>
+            <button id="clearKey" class="ghost">Remove</button>
+          </div>
+          <label class="small">Model <input id="modelInput" type="text" placeholder="claude-haiku-5-5"></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="forceRules"> Always use Smart rules (no AI)</label>
+      </div>
+      <div class="card">
+        <h2>Your data</h2>
+        <p class="muted small">Everything is stored in your browser. Nothing is uploaded except the note you organise (to Claude, when AI is on).</p>
+        <div class="row">
+          <button id="exportBtn">Export JSON</button>
+          <button id="clearAll" class="danger">Clear everything</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>Built by Siyamthanda Mgqoboka · <a href="https://github.com/Siya23-maker/ai-organiser">Source on GitHub</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
