@@ -5,7 +5,7 @@
 Paste meeting notes, a voice-note transcript or a brain dump. AI Organiser gives you a short summary and a list of action items, each with an **owner**, a **due date** and a **priority** when the note gives them. Every task from every note is kept in **one place**, so you can see what's overdue, what's due today, what's done and what matters most.
 
 🔗 **Live demo:** https://siya23-maker.github.io/ai-organiser/
-🎥 **Demo video:** _link coming_
+🎥 **Demo video (2:52):** https://youtu.be/adCQqqbcvYc. Recorded in Smart rules mode, with AI-generated narration.
 
 Built by **Siyamthanda Mgqoboka** for The Innoverse Junior Developer mini project.
 
@@ -134,6 +134,8 @@ These are real bugs from building this, caught by the tests and by looking at th
 The bigger lesson: **AI makes things up when it doesn't know**, so the app checks Claude's answers the same way I checked Claude's code. That's why `validate.js` exists.
 
 ## What doesn't work yet / what I'd improve with more time
+
+- **The live Claude call hasn't been run with a real API key yet.** I didn't have API credit when I built this, so the demo video runs in Smart rules mode. The Claude code path (the request, JSON parsing, checking the reply, falling back on errors) is covered by automated tests using a fake `fetch` (tests 8, 11 and 12). Next step: run it with a real key and tune the prompt on the four sample notes.
 
 - **No login or sync.** Data is per browser. Next step: a small database (e.g. Supabase) so phone and laptop share tasks.
 - **Smart rules are English-only** and can still miss unusual wording ("Thandi's on the slides"). Claude handles these much better.
